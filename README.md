@@ -1,4 +1,4 @@
-# 3D Product Website
+# Chrono Showcase
 
 A modern gold 3D product website template with scroll effects and interactive metallic rings. Built with **React**, **Vite**, **Three.js**, **GSAP**, and **Lenis**.
 
