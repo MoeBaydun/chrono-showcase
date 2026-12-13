@@ -1,0 +1,540 @@
+/* ──────────────────────────────────────────────────────────────
+   Template 3 — Deep Onyx & Champagne Gold Product Showcase
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  --bg: #060608;
+  --surface: #0e0e12;
+  --surface-glass: rgba(18, 18, 22, 0.72);
+  --ivory: #f5f1e8;
+  --muted: #9e9789;
+  --dim: #4f4b43;
+  --gold: #d4af37;
+  --gold-light: #f0d77b;
+  --gold-soft: rgba(212, 175, 55, 0.14);
+  --line: rgba(245, 241, 232, 0.11);
+  --line-gold: rgba(212, 175, 55, 0.36);
+
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; }
+
+@media (pointer: fine) {
+  body.gold-cursor-on,
+  body.gold-cursor-on a,
+  body.gold-cursor-on button {
+    cursor: none !important;
+  }
+}
+
+/* 3D WebGL Background */
+.chrono-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.chrono-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Subtle Vignette */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 42%, transparent 32%, rgba(6, 6, 8, 0.78) 100%);
+}
+
+/* Gold Lens Cursor */
+.gold-dot,
+.gold-lens {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1200;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.gold-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--gold-light);
+  transition: opacity 0.2s ease;
+}
+
+.gold-lens {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #060608;
+  transition:
+    width 0.35s var(--ease-lux),
+    height 0.35s var(--ease-lux),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    opacity 0.2s ease;
+}
+
+.gold-lens.has-label {
+  width: 92px;
+  height: 92px;
+  background: rgba(212, 175, 55, 0.9);
+  border-color: var(--gold-light);
+  font-weight: 600;
+  box-shadow: 0 0 36px rgba(212, 175, 55, 0.32);
+}
+
+.gold-dot.is-hidden,
+.gold-lens.is-hidden {
+  opacity: 0;
+}
+
+@media (pointer: coarse) {
+  .gold-dot, .gold-lens { display: none !important; }
+}
+
+/* Progress Line */
+.gold-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--ivory));
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 900;
+}
+
+/* Header */
+.lux-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  z-index: 600;
+  padding: 0 clamp(20px, 5vw, 64px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.35s ease, border-color 0.35s ease, backdrop-filter 0.35s ease;
+}
+
+.lux-header.is-scrolled {
+  background: rgba(6, 6, 8, 0.78);
+  backdrop-filter: blur(14px);
+  border-bottom-color: var(--line);
+}
+
+.lux-brand {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.24em;
+  color: var(--ivory);
+}
+
+.lux-nav {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.lux-nav-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.25s ease;
+}
+
+.lux-nav-link:hover { color: var(--gold-light); }
+
+.lux-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line-gold);
+  background: var(--gold-soft);
+  color: var(--gold-light);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s var(--ease-lux);
+}
+
+.lux-btn:hover {
+  background: var(--gold);
+  color: #060608;
+  transform: translateY(-2px);
+}
+
+.lux-btn.is-solid {
+  background: var(--gold);
+  color: #060608;
+  font-weight: 600;
+}
+
+.lux-btn.is-solid:hover {
+  background: var(--gold-light);
+}
+
+/* Main Content */
+.lux-main {
+  position: relative;
+  z-index: 1;
+}
+
+.lux-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+  display: block;
+}
+
+.lux-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.8vw, 64px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+}
+
+.lux-sub {
+  margin-top: 18px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+/* ── Section 1: Hero ────────────────────────────────────────── */
+.lux-hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 120px clamp(20px, 5vw, 64px) 44px;
+}
+
+.lux-hero-center {
+  max-width: 680px;
+  margin: auto 0;
+}
+
+.lux-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 7.6vw, 112px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.05em;
+  color: var(--ivory);
+}
+
+.lux-hero-title span {
+  display: block;
+  background: linear-gradient(120deg, var(--gold-light), var(--gold), #a67c1e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lux-hero-actions {
+  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.lux-hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.edition-switcher {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.swatch-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.swatch-btn.is-active {
+  transform: scale(1.18);
+  border-color: var(--ivory);
+}
+
+/* ── Section 2: Exploded Engineering Stats ──────────────────── */
+.lux-stats-band {
+  padding: clamp(96px, 12vw, 160px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.lux-stats-grid {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.lux-stat-card {
+  padding: 32px 24px;
+  border-radius: 16px;
+  background: var(--surface-glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.35s ease, transform 0.35s var(--ease-lux);
+}
+
+.lux-stat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, transparent 30%, rgba(212, 175, 55, 0.12) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s var(--ease-lux);
+  pointer-events: none;
+}
+
+.lux-stat-card:hover {
+  border-color: var(--line-gold);
+  transform: translateY(-4px);
+}
+
+.lux-stat-card:hover::before {
+  transform: translateX(120%);
+}
+
+.lux-stat-val {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4vw, 56px);
+  color: var(--gold-light);
+}
+
+.lux-stat-label {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Section 3: Horizontal Feature Strip (Pinned) ───────────── */
+.lux-horizontal {
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  background: rgba(6, 6, 8, 0.78);
+}
+
+.lux-h-sticky {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 96px 0 64px;
+}
+
+.lux-h-track {
+  margin-top: 48px;
+  display: flex;
+  gap: 28px;
+  padding: 0 clamp(20px, 5vw, 64px);
+  width: max-content;
+}
+
+.lux-feature-card {
+  width: clamp(290px, 34vw, 440px);
+  min-height: 360px;
+  padding: 36px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(22, 21, 24, 0.94), rgba(8, 8, 10, 0.94));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.35s ease;
+}
+
+.lux-feature-card:hover {
+  border-color: var(--line-gold);
+}
+
+.lux-f-index {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.18em;
+}
+
+.lux-f-title {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.lux-f-desc {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* ── Section 4: Craftsmanship Details ───────────────────────── */
+.lux-details-band {
+  padding: clamp(96px, 12vw, 150px) 0;
+  border-top: 1px solid var(--line);
+  background: rgba(10, 10, 13, 0.86);
+}
+
+.lux-spec-table {
+  margin-top: 44px;
+  border-top: 1px solid var(--line);
+}
+
+.lux-spec-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 1fr;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  transition: padding-left 0.3s var(--ease-lux), background-color 0.3s ease;
+}
+
+.lux-spec-row:hover {
+  padding-left: 16px;
+  background: rgba(212, 175, 55, 0.04);
+}
+
+.lux-spec-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.lux-spec-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.03em;
+}
+
+.lux-spec-val {
+  font-size: 14.5px;
+  color: var(--muted);
+  text-align: right;
+}
+
+/* ── Section 5: Reserve Footer ──────────────────────────────── */
+.lux-footer {
+  padding: clamp(96px, 12vw, 150px) 0 48px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  background: radial-gradient(ellipse at 50% 100%, rgba(212, 175, 55, 0.14), rgba(6, 6, 8, 0.96) 65%);
+}
+
+.lux-footer-bottom {
+  margin-top: 88px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .lux-nav { display: none; }
+  .lux-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lux-spec-row { grid-template-columns: 52px 1fr; }
+  .lux-spec-val { grid-column: 2; text-align: left; }
+}
+
+@media (max-width: 560px) {
+  .lux-stats-grid { grid-template-columns: 1fr; }
+}
