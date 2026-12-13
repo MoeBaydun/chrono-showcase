@@ -1,19 +1,23 @@
-# Template 3 — Luxury 3D Product Launch
+# 3D Product Website
 
-A dark onyx and champagne gold landing page template built with **React**, **Vite**, **Three.js**, **GSAP (ScrollTrigger)**, and **Lenis**.
+A modern gold 3D product website template with scroll effects and interactive metallic rings. Built with **React**, **Vite**, **Three.js**, **GSAP**, and **Lenis**.
 
 ## Highlights
-- **3D Layered Ring Assembly**: Interactive Three.js hardware core with studio gold lighting that rotates on mouse movement, switches finish colorways live, and **separates into floating layers as you scroll**.
-- **Gold Lens Custom Cursor**: Expands with crisp labels (`INSPECT`, `ZOOM`, `SELECT`, `RESERVE`) over interactive areas.
-- **Scroll Animations**: Smooth Lenis scrolling, hero parallax reveal, horizontal pinned feature strip, animated counters, and metallic shimmer hover cards.
-- **General Content**: Easy to adapt for watches, headphones, cameras, gadgets, or any flagship product.
+- **3D Layered Ring Assembly**: Interactive metallic core with studio reflections that rotates with your mouse, switches finish colors live, and separates into layers as you scroll.
+- **Gold Lens Custom Cursor**: Expands with clear labels (`INSPECT`, `SELECT`, `SCROLL`, `RESERVE`) over interactive areas.
+- **Smooth Scroll Animations**: Hero parallax reveal, animated stat counters, pinned horizontal feature strip, and clean specification rows.
+- **Easy to Customize**: Ready for watches, headphones, cameras, gadgets, or any flagship product.
 
-## Run Locally
+## Getting Started
+
 ```bash
 npm install
 npm run dev
 ```
+
 Build for production:
+
 ```bash
 npm run build
+npm run preview
 ```
